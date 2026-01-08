@@ -69,16 +69,16 @@ insert into Assignment(employee_id, project_id, role, bonus_amount) values
 -- Thay đổi địa chỉ (location) của phòng ban có mã department_id = 'D003' thành "Landmark Tower, HCM City"
 update Department set location = 'Landmark Tower, HCM City' where department_id = 'D003';
 -- Dự án có mã project_id = 1 được phê duyệt tăng ngân sách. Hãy cập nhật budget tăng thêm 20% và chuyển trạng thái status thành 'Active'.
-select budget from Project where project_id = '1';
+update Project set budget = budget * 1.2, status = 'Active' where project_id = 1;
 -- Xóa tất cả các bản ghi trong bảng assignment của những nhân viên có mức phụ cấp (bonus_amount) nhỏ hơn 1200 và thuộc các dự án đã có trạng thái status là 'Completed'
+delete a from Assignment a join Project p on a.project_id = p.project_id where a.bonus_amount < 1200 and p.status = 'Completed';
 
 
 -- PHẦN 2: Truy vấn dữ liệu cơ bản
 -- Liệt kê project_id, project_name của các dự án có ngân sách (budget) lớn hơn 300,000 và đang ở trạng thái 'Active'.
 select project_id, project_name from Project where budget > 300.000 and status = 'Active';
 -- Lấy thông tin full_name, email, phone_number của các nhân viên mà trong họ tên có chứa từ khóa 'Anh'
-select full_name, email, phone_number from Employee no where full_name like 'Anh';
-
+select full_name, email, phone_number from Employee where full_name like '%Anh%';
 -- Hiển thị employee_id, full_name, hire_date. Kết quả được sắp xếp theo ngày vào làm (hire_date) giảm dần (người mới vào làm nhất hiện lên đầu)
 select employee_id, full_name, hire_date from Employee order by hire_date desc;
 -- Lấy thông tin 3 nhân viên đầu tiên có ngày vào làm sớm nhất trong công ty.
@@ -88,11 +88,12 @@ select employee_id, full_name from Employee limit 2 offset 2;
 
 -- PHẦN 3: Truy vấn dữ liệu nâng cao
 -- Hiển thị danh sách gồm: employee_id, full_name và department_name (tên phòng ban tương ứng của nhân viên đó).
+select e.employee_id, e.full_name, d.department_name from Employee e join Department d on e.department_id = d.department_id;
 
 -- 12. Liệt kê tất cả các phòng ban trong hệ thống và mã nhân viên thuộc phòng đó. Kết quả phải bao gồm cả những phòng ban hiện chưa có nhân viên nào.
 
 -- Tính tổng ngân sách (SUM(budget)) của các dự án theo từng trạng thái (status)
-
+select status, SUM(budget) as sum_budget from Project group by status;
 
 -- Thống kê số lượng dự án mà mỗi nhân viên đang tham gia. Chỉ hiển thị những nhân viên tham gia từ 2 dự án trở lên
 
